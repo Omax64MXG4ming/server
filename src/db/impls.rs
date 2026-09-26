@@ -759,7 +759,7 @@ impl AppState {
                 FROM uploads
                 LEFT JOIN notes ON uploads.id = notes.upload_id
                 WHERE uploads.accepted = TRUE AND uploads.deleted_at IS NULL
-                ORDER BY uploads.level_id, uploads.accepted_time DESC, uploads.id DESC
+                ORDER BY uploads.level_id, COALESCE(uploads.accepted_time, uploads.upload_time) DESC, uploads.id DESC
             )
             SELECT id, level_id, upload_time, accepted_time, note_data
             FROM active_uploads
